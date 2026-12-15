@@ -78,7 +78,9 @@ public class JinglingDingMod {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
             event.accept(ModItems.WOODEN_SATANIC_EFFIGY);
+            event.accept(ModItems.SNOWBLOWER);
             event.accept(ModBlocks.MIXED_STONES);
+
         }
     }
 

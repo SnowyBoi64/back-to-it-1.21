@@ -1,5 +1,7 @@
 package net.woenelly.jinglingding;
 
+import net.minecraft.world.item.CreativeModeTabs;
+import net.woenelly.jinglingding.item.ModItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -42,7 +44,7 @@ public class JinglingDingMod {
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
-        ITEMS.register(modEventBus);
+       ModItems.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
@@ -73,7 +75,9 @@ public class JinglingDingMod {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
+        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
+            event.accept(ModItems.WOODEN_SATANIC_EFFIGY);
+        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

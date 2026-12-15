@@ -1,6 +1,7 @@
 package net.woenelly.jinglingding;
 
 import net.minecraft.world.item.CreativeModeTabs;
+import net.woenelly.jinglingding.block.ModBlocks;
 import net.woenelly.jinglingding.item.ModItems;
 import org.slf4j.Logger;
 
@@ -42,7 +43,7 @@ public class JinglingDingMod {
         modEventBus.addListener(this::commonSetup);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
-        BLOCKS.register(modEventBus);
+       ModBlocks.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
        ModItems.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered

@@ -17,6 +17,8 @@ public class ModItems {
             () -> new SnowBlowerItem(new Item.Properties().durability(100)));
     public static final DeferredItem<Item> SWEET_BREAD = ITEMS.register("sweet_bread",
             () -> new Item(new Item.Properties().food(ModFoodProperties.SWEET_BREAD)));
+    public static final DeferredItem<Item> HONEY_HAM = ITEMS.register("honey_ham",
+            () -> new Item(new Item.Properties().food(ModFoodProperties.HONEY_HAM)));
 
 
     public static void register(IEventBus eventBus) {

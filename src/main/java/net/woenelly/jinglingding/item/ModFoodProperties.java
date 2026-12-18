@@ -10,4 +10,5 @@ import net.woenelly.jinglingding.item.custom.SnowBlowerItem;
 
 public class ModFoodProperties {
     public static final FoodProperties SWEET_BREAD = new FoodProperties.Builder().nutrition(6).saturationModifier(0.50f).build();
+    public static final FoodProperties HONEY_HAM = new FoodProperties.Builder().nutrition(6).saturationModifier(0.50f).build();
 }

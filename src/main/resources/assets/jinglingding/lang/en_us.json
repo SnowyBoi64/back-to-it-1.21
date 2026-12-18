@@ -1,3 +1,8 @@
 {
-  "item.jinglingding.wooden_satanic_effigy": "Wooden Satanic Effigy"
+  "item.jinglingding.wooden_satanic_effigy": "Wooden Satanic Effigy",
+  "item.jinglingding.snowblower": "Snowblower",
+
+  "block.jinglingding.mixed_stones": "Mixed Stone Block",
+
+  "itemGroup.jinglingding.example": "Harnessing Holidays"
 }

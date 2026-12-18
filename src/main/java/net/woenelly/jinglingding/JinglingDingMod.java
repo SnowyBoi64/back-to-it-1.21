@@ -1,6 +1,8 @@
 package net.woenelly.jinglingding;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
 import net.woenelly.jinglingding.block.ModBlocks;
 import net.woenelly.jinglingding.item.ModItems;
 import org.slf4j.Logger;
@@ -21,6 +23,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(JinglingDingMod.MODID)
@@ -55,7 +59,7 @@ public class JinglingDingMod {
         NeoForge.EVENT_BUS.register(this);
 
         // Register the item to a creative tab
-        modEventBus.addListener(this::addCreative);
+        //modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -74,15 +78,27 @@ public class JinglingDingMod {
         Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
     }
 
+    public static final Supplier<CreativeModeTab> JINGLINGDING = CREATIVE_MODE_TABS.register("example", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + MODID + ".example"))
+            .icon(() -> new ItemStack(ModItems.WOODEN_SATANIC_EFFIGY.get()))
+            .displayItems((params, output) -> {
+                //Items
+                output.accept(ModItems.SNOWBLOWER.get());
+                output.accept(ModItems.WOODEN_SATANIC_EFFIGY.get());
+                //Blocks
+                output.accept(ModBlocks.MIXED_STONES.get());
+            })
+            .build()
+    );
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-            event.accept(ModItems.WOODEN_SATANIC_EFFIGY);
-            event.accept(ModItems.SNOWBLOWER);
-            event.accept(ModBlocks.MIXED_STONES);
-
-        }
-    }
+//    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+//        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
+//            event.accept(ModItems.WOODEN_SATANIC_EFFIGY);
+//            event.accept(ModItems.SNOWBLOWER);
+//            event.accept(ModBlocks.MIXED_STONES);
+//
+//        }
+//    }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent

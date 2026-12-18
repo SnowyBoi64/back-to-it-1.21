@@ -85,6 +85,7 @@ public class JinglingDingMod {
                 //Items
                 output.accept(ModItems.SNOWBLOWER.get());
                 output.accept(ModItems.WOODEN_SATANIC_EFFIGY.get());
+                output.accept(ModItems.SWEET_BREAD.get());
                 //Blocks
                 output.accept(ModBlocks.MIXED_STONES.get());
             })
